@@ -8,11 +8,15 @@ Gaugeworks doesn't hand you a list of speedometers to pick from. It hands you th
 
 ![Engine off? It knows: two dashes, an empty bar and no RPM until you start up](screenshots/2-engine-off.png)
 
-![Reshape everything: 142 settings, right in the game](screenshots/3-menu.png)
+![Nine animated effects: Neon, Liquid, Rainbow road, Equalizer, Aurora, Inferno, Police lights, Lightning and Nitro](screenshots/effects.png)
+
+*This picture is a mock-up made with the mod's own drawing code.*
+
+![Reshape everything: 150 settings, right in the game](screenshots/3-menu.png)
 
 ## Limitless by design
 
-**10 fonts. 12 RPM bars. 4 indicators. 142 settings.**
+**10 fonts. 12 RPM bars. 9 animated effects. 4 indicators. 150 settings.**
 
 Mix the fonts, bars, color themes and fuel gauges and you already have **2,880,000 different looks**, before you touch a single slider or pick a color of your own. After that, there's no counting them.
 
@@ -26,6 +30,7 @@ No RPM bar in Gaugeworks is a picture. Every one is a living curve, calculated f
 - Blend a second wave into it
 - Stretch the bar, thicken it, or bend its end toward the sky
 - Run streaks of light through it, driven by speed, revs or how hard you accelerate
+- Set it on fire, flood it, or have lightning jump out of it
 - Have it slam down on every gear change and climb back
 
 Move a slider and the math redraws the bar on the spot. The 12 styles aren't the choices. They're the starting points.
@@ -49,7 +54,7 @@ Use one font for everything, or mix them for **10,000 font combinations**: the s
 
 *This picture is a mock-up made with the mod's own drawing code. The ones at the top are from the game.*
 
-The bar has **37 settings** of its own:
+The bar has **44 settings** of its own:
 
 | Part | What you can change |
 |---|---|
@@ -57,9 +62,30 @@ The bar has **37 settings** of its own:
 | Pattern (7) | Length, sharpness, lean, a second wave mixed in and its length, fade at the ends, and what makes it grow |
 | Flow (9) | Streaks of light, their distance and length, direction, pace, and whether they follow speed, revs or acceleration |
 | Colors (9) | 6 color themes or your own 3-color gradient, where each color sits, and the empty part's color and opacity |
+| Animation (7) | 9 effects, their size, strength and pace, what makes them faster, and the length and direction of the colors |
 | Movement (5) | Drop on gear changes, how deep it drops, how fast it climbs back, and smoothing |
 
 One more switch turns the bar on or off. The pattern settings apply to the 6 patterns. Near the redline you can add a shake, a glow and sparks, with 4 settings each.
+
+### 9 animated effects
+
+Big effects that burst out of the bar and move with your driving. They work with all 12 bars and are off until you pick one under RPM line > Animation.
+
+| Effect | What it does |
+|---|---|
+| **Neon** | Two strands of plasma twist around the bar while pulses of light race along it |
+| **Liquid** | Waves slosh as you accelerate and brake, with splashes and drips |
+| **Rainbow road** | A wide seven-color road waves behind the tip and throws off stars |
+| **Equalizer** | Columns of light that jump higher with the revs |
+| **Aurora** | Tall curtains of light rise off the bar |
+| **Inferno** | The bar is on fire, and the flames bend back as you go faster |
+| **Police lights** | Red and blue flares with sweeping beams |
+| **Lightning** | Bolts arc along the bar and shoot into the air |
+| **Nitro** | A blue-white jet at the tip with a flame trailing behind it |
+
+Turn the size up to 200%, or down to 0% to keep the colors inside the bar.
+
+**Flashing lights:** Police lights and Lightning flash.
 
 ### 4 indicators
 
