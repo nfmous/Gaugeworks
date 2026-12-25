@@ -119,6 +119,8 @@ With OneBind installed, OneBind's own controller shortcut is used instead.
 
 Close the game and replace both files with the new ones. Your settings are kept.
 
+When the game starts, the mod asks GitHub once whether there is a newer version. If there is, a message at the right of the screen says so for about 10 seconds. Nothing is downloaded or installed by itself. To turn this off, use General > Check for updates in the menu.
+
 ## Uninstall
 
 Close the game and delete:
