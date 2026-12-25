@@ -4,9 +4,11 @@
 
 Gaugeworks doesn't hand you a list of speedometers to pick from. It hands you the workshop. Build something clean and factory, loud and neon, or something nobody has ever seen on a dashboard, live in the game.
 
-![The Gaugeworks speedometer with all 12 RPM bars](screenshots/rpm-styles.png)
+![Feel every rev: an RPM bar that moves with your engine](screenshots/1-drive.png)
 
-*The pictures on this page are mock-ups made with the mod's own drawing code, not captured in the game.*
+![Engine off? It knows: two dashes, an empty bar and no RPM until you start up](screenshots/2-engine-off.png)
+
+![Reshape everything: 142 settings, right in the game](screenshots/3-menu.png)
 
 ## Limitless by design
 
@@ -43,6 +45,10 @@ Use one font for everything, or mix them for **10,000 font combinations**: the s
 - **6 line shapes:** Soft bend, Swoosh, Wave, Hills, Engine wave and Engine rumble
 - **6 moving patterns:** Ripple, Zigzag, Pulses, Heartbeat, Bursts and Rough road
 
+![The Gaugeworks speedometer with all 12 RPM bars](screenshots/rpm-styles.png)
+
+*This picture is a mock-up made with the mod's own drawing code. The ones at the top are from the game.*
+
 The bar has **37 settings** of its own:
 
 | Part | What you can change |
@@ -73,10 +79,6 @@ The engine, fuel and handbrake icons share their normal, warning and alert color
 - Start-up animation when the engine starts
 - Size, opacity and position of the whole speedometer
 - Moves or hides when the phone or on-screen messages overlap it
-
-## Settings menu
-
-<img src="screenshots/menu.png" alt="Gaugeworks settings menu" width="420">
 
 ## What you need
 
