@@ -1,23 +1,78 @@
 # Gaugeworks
 
-A highly configurable, lightweight speedometer for GTA VI, made for VISE.
+**Limitless speedometers for GTA VI. One mod.**
 
-![The Gaugeworks speedometer with all 12 RPM line styles](screenshots/rpm-styles.png)
+Gaugeworks doesn't hand you a list of speedometers to pick from. It hands you the workshop. Build something clean and factory, loud and neon, or something nobody has ever seen on a dashboard, live in the game.
+
+![The Gaugeworks speedometer with all 12 RPM bars](screenshots/rpm-styles.png)
 
 *The pictures on this page are mock-ups made with the mod's own drawing code, not captured in the game.*
 
-## Features
+## Limitless by design
 
-- **Speed** in MPH or KM/H
-- **RPM line** with 12 shapes and patterns, moving streaks of light, a drop on gear changes and optional sparks near the redline
-- **10 fonts**, set for all text or separately for the speed, unit, RPM and info text
-- **Color themes**, or pick your own colors
-- **Fuel gauge** as an icon, bar, triangle or dial. Electric cars show their battery
-- **Engine and handbrake icons**
-- **Street, county or car name** under the line
-- **Start-up animation** when the engine starts
-- **Moves or hides** when the phone or on-screen messages overlap it
-- **Everything is adjustable** in the in-game menu: size, position, spacing, opacity and more
+**10 fonts. 12 RPM bars. 4 indicators. 142 settings.**
+
+Mix the fonts, bars, color themes and fuel gauges and you already have **2,880,000 different looks**, before you touch a single slider or pick a color of your own. After that, there's no counting them.
+
+### The bars are math, not pictures
+
+You can recolor a picture or stretch it, and that's where it ends.
+
+No RPM bar in Gaugeworks is a picture. Every one is a living curve, calculated from formulas while you drive, using your settings and your car's speed and revs. So you don't just pick a bar, you **reshape** it:
+
+- Make a pattern longer, taller, sharper or lopsided
+- Blend a second wave into it
+- Stretch the bar, thicken it, or bend its end toward the sky
+- Run streaks of light through it, driven by speed, revs or how hard you accelerate
+- Have it slam down on every gear change and climb back
+
+Move a slider and the math redraws the bar on the spot. The 12 styles aren't the choices. They're the starting points.
+
+## What you can change
+
+Everything below is in the in-game menu, and you see each change right away.
+
+### 10 fonts
+
+Original, Vice Script, Neon Tube, Comic Book, Executive, Autobahn, Supercar, Digital Dash, Muscle and Grand Tourer.
+
+Use one font for everything, or mix them for **10,000 font combinations**: the speed, MPH / KM/H, RPM number and road or car name each have their own. Each text also has its own color and size. The speed and unit add letter spacing, the unit can be moved anywhere in the frame, and the speed can be slanted.
+
+### 12 RPM bars
+
+- **6 line shapes:** Soft bend, Swoosh, Wave, Hills, Engine wave and Engine rumble
+- **6 moving patterns:** Ripple, Zigzag, Pulses, Heartbeat, Bursts and Rough road
+
+The bar has **37 settings** of its own:
+
+| Part | What you can change |
+|---|---|
+| Shape (6) | Style, bump height, softness, thickness, length and upturn |
+| Pattern (7) | Length, sharpness, lean, a second wave mixed in and its length, fade at the ends, and what makes it grow |
+| Flow (9) | Streaks of light, their distance and length, direction, pace, and whether they follow speed, revs or acceleration |
+| Colors (9) | 6 color themes or your own 3-color gradient, where each color sits, and the empty part's color and opacity |
+| Movement (5) | Drop on gear changes, how deep it drops, how fast it climbs back, and smoothing |
+
+One more switch turns the bar on or off. The pattern settings apply to the 6 patterns. Near the redline you can add a shake, a glow and sparks, with 4 settings each.
+
+### 4 indicators
+
+| Indicator | What you can change |
+|---|---|
+| **Fuel / battery** | 4 styles: icon, bar, triangle or dial. When it shows, place, position, length, height, colors, opacity, low-fuel warning and its label |
+| **Engine damage** | When it shows, place, position and size |
+| **Handbrake** | On or off, place, position and size |
+| **Shift arrow** | On or off, shift point, color, size, pulse and position |
+
+The engine, fuel and handbrake icons share their normal, warning and alert colors, and the engine and fuel icons share their place and size.
+
+### And the rest
+
+- Speed in MPH or KM/H, matching real cars, the game's own top speeds, or the raw value
+- Street, county or car name under the bar
+- Start-up animation when the engine starts
+- Size, opacity and position of the whole speedometer
+- Moves or hides when the phone or on-screen messages overlap it
 
 ## Settings menu
 
