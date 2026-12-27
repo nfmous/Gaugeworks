@@ -12,11 +12,17 @@ Gaugeworks doesn't hand you a list of speedometers to pick from. It hands you th
 
 *This picture is a mock-up made with the mod's own drawing code.*
 
-![Reshape everything: 150 settings, right in the game](screenshots/3-menu.png)
+![Readable in any light: the speedometer on bright scenes without and with the soft shadow](screenshots/background.png)
+
+*This picture is a mock-up made with the mod's own drawing code.*
+
+![Reshape everything: 181 settings, right in the game](screenshots/3-menu.png)
+
+New in 1.2: an Equalizer that follows your radio, a background for bright scenes, and every part can be moved. See the [changelog](CHANGELOG.md).
 
 ## Limitless by design
 
-**10 fonts. 12 RPM bars. 9 animated effects. 4 indicators. 150 settings.**
+**10 fonts. 12 RPM bars. 9 animated effects. 4 indicators. 181 settings.**
 
 Mix the fonts, bars, color themes and fuel gauges and you already have **2,880,000 different looks**, before you touch a single slider or pick a color of your own. After that, there's no counting them.
 
@@ -43,7 +49,7 @@ Everything below is in the in-game menu, and you see each change right away.
 
 Original, Vice Script, Neon Tube, Comic Book, Executive, Autobahn, Supercar, Digital Dash, Muscle and Grand Tourer.
 
-Use one font for everything, or mix them for **10,000 font combinations**: the speed, MPH / KM/H, RPM number and road or car name each have their own. Each text also has its own color and size. The speed and unit add letter spacing, the unit can be moved anywhere in the frame, and the speed can be slanted.
+Use one font for everything, or mix them for **10,000 font combinations**: the speed, MPH / KM/H, RPM number and road or car name each have their own. Each text also has its own color and size. The speed and unit add letter spacing, and the speed can be slanted.
 
 ### 12 RPM bars
 
@@ -54,7 +60,7 @@ Use one font for everything, or mix them for **10,000 font combinations**: the s
 
 *This picture is a mock-up made with the mod's own drawing code. The ones at the top are from the game.*
 
-The bar has **44 settings** of its own:
+The bar has **46 settings** of its own:
 
 | Part | What you can change |
 |---|---|
@@ -62,7 +68,7 @@ The bar has **44 settings** of its own:
 | Pattern (7) | Length, sharpness, lean, a second wave mixed in and its length, fade at the ends, and what makes it grow |
 | Flow (9) | Streaks of light, their distance and length, direction, pace, and whether they follow speed, revs or acceleration |
 | Colors (9) | 6 color themes or your own 3-color gradient, where each color sits, and the empty part's color and opacity |
-| Animation (7) | 9 effects, their size, strength and pace, what makes them faster, and the length and direction of the colors |
+| Animation (9) | 9 effects, their size, strength and pace, what makes them faster, the length and direction of the colors, and what the Equalizer follows and how strongly |
 | Movement (5) | Drop on gear changes, how deep it drops, how fast it climbs back, and smoothing |
 
 One more switch turns the bar on or off. The pattern settings apply to the 6 patterns. Near the redline you can add a shake, a glow and sparks, with 4 settings each.
@@ -76,14 +82,14 @@ Big effects that burst out of the bar and move with your driving. They work with
 | **Neon** | Two strands of plasma twist around the bar while pulses of light race along it |
 | **Liquid** | Waves slosh as you accelerate and brake, with splashes and drips |
 | **Rainbow road** | A wide seven-color road waves behind the tip and throws off stars |
-| **Equalizer** | Columns of light that jump higher with the revs |
+| **Equalizer** | Columns of light that dance to your car radio, or jump higher with the revs |
 | **Aurora** | Tall curtains of light rise off the bar |
 | **Inferno** | The bar is on fire, and the flames bend back as you go faster |
 | **Police lights** | Red and blue flares with sweeping beams |
 | **Lightning** | Bolts arc along the bar and shoot into the air |
 | **Nitro** | A blue-white jet at the tip with a flame trailing behind it |
 
-Turn the size up to 200%, or down to 0% to keep the colors inside the bar.
+Turn the size up to 200%, or down to 0% to keep the colors inside the bar. The Equalizer follows the radio on game version 1.0.2.1, including stations added by other mods, and you set how strongly it reacts.
 
 **Flashing lights:** Police lights and Lightning flash.
 
@@ -97,6 +103,14 @@ Turn the size up to 200%, or down to 0% to keep the colors inside the bar.
 | **Shift arrow** | On or off, shift point, color, size, pulse and position |
 
 The engine, fuel and handbrake icons share their normal, warning and alert colors, and the engine and fuel icons share their place and size.
+
+### Move every part
+
+The **Position** tab moves everything on its own: the speed number, MPH / KM/H, the RPM line and its animation, the RPM number, the road and car name, the icons, the fuel gauge and its label, and the shift arrow. MPH / KM/H can also stick to any corner of the speed number and move along with it.
+
+### Readable in any light
+
+Turn on a **background** for bright streets, beaches and clouds: a soft shadow that hugs every part, or a solid one that grows from a thin border into one rounded box. Choose its size, color and opacity, and which parts get it.
 
 ### And the rest
 
@@ -137,6 +151,7 @@ Press **F6** in the game to open the menu, or click both sticks on a controller.
 - **Arrow keys**: choose and change
 - **Q / E**: switch tabs
 - **Del**: put one setting back to its default
+- **P**: hide or show the speedometer while the menu is open
 - **Esc**: close
 
 With OneBind installed, OneBind's own controller shortcut is used instead.

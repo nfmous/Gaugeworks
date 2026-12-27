@@ -90,8 +90,9 @@ local electric = { model = nil, value = 0, still = 0, sure = {} }
 local function isElectric(car, model)
     if model == electric.model then return electric.value end
     local raw = read("ENTITY::GET_ENTITY_MODEL", "h->u64", car)
-    local gears = read("VEHICLE::_GET_NUM_AVAILABLE_VEHICLE_GEARS", "h->i32", car)
-    local single = gears == 1 and read("VEHICLE::IS_THIS_MODEL_A_CAR", "u64->b", raw) == true
+    -- Cars only: asked about a helicopter, the game crashes inside this and freezes.
+    local single = read("VEHICLE::IS_THIS_MODEL_A_CAR", "u64->b", raw) == true
+        and read("VEHICLE::_GET_NUM_AVAILABLE_VEHICLE_GEARS", "h->i32", car) == 1
     electric.model, electric.still = model, 0
     electric.value = electric.sure[model] or (if ELECTRIC[model] or single then 1 else 0)
     return electric.value
