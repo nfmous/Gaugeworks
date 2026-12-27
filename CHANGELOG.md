@@ -1,5 +1,51 @@
 # Changelog
 
+## 1.3
+
+Gears for your car, and a speedometer that knows when you are on the water or in the air.
+
+### New: gears
+
+- **Gear number:** shows R, N, 1, 2, 3 and so on, plain or in a circle or box.
+- **H-pattern:** a gear stick that moves through the gears. It has as many as your car.
+- **Colors:** one color, a color for each gear, or the colors of the RPM line at your current revs.
+- They can flash on every gear change, and turn to the warning color when it is time to shift up.
+- Cars with one gear, like most electric ones, show only R while reversing. Turn on **D in single-gear cars** to see D as well.
+- Both can be moved, resized and given a background. They are off until you turn them on in the new **Gears** tab.
+- The gears need game version 1.0.2.1.
+
+### New: boats
+
+- Boats and jet skis show their speed in **KNOTS**. You can also choose MPH, KM/H or the same as in cars.
+
+### New: planes and helicopters
+
+- **Altitude** takes the place of the RPM number, and the RPM line is hidden. Choose feet or meters, above the sea or above the ground.
+- **Climb arrow:** points up while you climb and down while you sink, and blinks faster the faster you go.
+- **PULL UP** flashes in red when you sink too fast.
+- **STALL** flashes in yellow when you climb too fast. Only planes show it.
+- Both warnings start at 25 m/s, about 4,900 feet a minute, and you can set each limit yourself. STALL goes by how fast you climb, because the game does not report a real stall.
+- The speed can be shown in knots too.
+- **The warnings and the arrow blink**, up to 3 times a second. You can turn them off under **Other > Climb arrow**.
+
+### New: own settings for aircraft and boats
+
+- By default they look like your car speedometer.
+- Turn on **Own settings for aircraft** or **Own settings for boats** in the new **Other** tab, and choose **Cars**, **Aircraft** or **Boats** at the top of the menu. Each has every tab to itself, and changing one leaves the others alone.
+- They start as a copy of your car settings. **Copy cars** brings that copy back.
+
+### Changed
+
+- Planes, helicopters and boats now show their true speed. **Speed reading**, which matches cars to their real top speeds, is only used for cars, so aircraft and boats can read lower than before.
+- The tab RPM line is now called **RPM**.
+- 235 settings in all, up from 181.
+
+### Menu
+
+- If the speedometer was hidden while you played, the small text at the top right of the menu says why, for example "Was hidden by a pop-up".
+
+Your own settings and positions are kept.
+
 ## 1.2
 
 Two serious bugs are fixed, so please update even if you don't need the new features.

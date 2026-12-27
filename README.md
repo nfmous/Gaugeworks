@@ -8,6 +8,10 @@ Gaugeworks doesn't hand you a list of speedometers to pick from. It hands you th
 
 ![Engine off? It knows: two dashes, an empty bar and no RPM until you start up](screenshots/2-engine-off.png)
 
+![Land, sea and air: gears in a car, knots on a boat, altitude, a climb arrow and PULL UP in the air](screenshots/land-sea-air.png)
+
+*This picture is a mock-up made with the mod's own drawing code.*
+
 ![Nine animated effects: Neon, Liquid, Rainbow road, Equalizer, Aurora, Inferno, Police lights, Lightning and Nitro](screenshots/effects.png)
 
 *This picture is a mock-up made with the mod's own drawing code.*
@@ -16,13 +20,13 @@ Gaugeworks doesn't hand you a list of speedometers to pick from. It hands you th
 
 *This picture is a mock-up made with the mod's own drawing code.*
 
-![Reshape everything: 181 settings, right in the game](screenshots/3-menu.png)
+![Reshape everything: 235 settings, right in the game](screenshots/3-menu.png)
 
-New in 1.2: an Equalizer that follows your radio, a background for bright scenes, and every part can be moved. See the [changelog](CHANGELOG.md).
+New in 1.3: a gear number and H-pattern, knots on boats, and altitude, a climb arrow, PULL UP and STALL in the air. See the [changelog](CHANGELOG.md).
 
 ## Limitless by design
 
-**10 fonts. 12 RPM bars. 9 animated effects. 4 indicators. 181 settings.**
+**10 fonts. 12 RPM bars. 9 animated effects. 4 indicators. 235 settings.**
 
 Mix the fonts, bars, color themes and fuel gauges and you already have **2,880,000 different looks**, before you touch a single slider or pick a color of your own. After that, there's no counting them.
 
@@ -75,7 +79,7 @@ One more switch turns the bar on or off. The pattern settings apply to the 6 pat
 
 ### 9 animated effects
 
-Big effects that burst out of the bar and move with your driving. They work with all 12 bars and are off until you pick one under RPM line > Animation.
+Big effects that burst out of the bar and move with your driving. They work with all 12 bars and are off until you pick one under RPM > Animation.
 
 | Effect | What it does |
 |---|---|
@@ -91,7 +95,7 @@ Big effects that burst out of the bar and move with your driving. They work with
 
 Turn the size up to 200%, or down to 0% to keep the colors inside the bar. The Equalizer follows the radio on game version 1.0.2.1, including stations added by other mods, and you set how strongly it reacts.
 
-**Flashing lights:** Police lights and Lightning flash.
+**Flashing lights:** Police lights and Lightning flash. The climb arrow, PULL UP and STALL in aircraft blink too, up to 3 times a second.
 
 ### 4 indicators
 
@@ -104,9 +108,31 @@ Turn the size up to 200%, or down to 0% to keep the colors inside the bar. The E
 
 The engine, fuel and handbrake icons share their normal, warning and alert colors, and the engine and fuel icons share their place and size.
 
+### Gears
+
+Off until you turn them on in the **Gears** tab:
+
+- **Gear number:** R, N, 1, 2, 3 and so on, plain or in a circle or box
+- **H-pattern:** a gear stick that moves through the gears, with as many as your car has
+- One color, a color for each gear, or the colors of the RPM line
+- A flash on every gear change, and a warning color when it is time to shift up
+
+Cars with one gear, like most electric ones, show only R while reversing. The gears need game version 1.0.2.1.
+
+### Boats, planes and helicopters
+
+The speedometer knows what you are in and changes by itself:
+
+- **Boats and jet skis:** speed in knots, or MPH or KM/H if you prefer
+- **Planes and helicopters:** altitude in feet or meters instead of the RPM, above the sea or above the ground
+- **Climb arrow:** points up or down and blinks faster the faster you climb or sink
+- **PULL UP** flashes in red when you sink too fast, and in planes **STALL** flashes in yellow when you climb too fast. You set both limits. STALL goes by how fast you climb, because the game does not report a real stall
+
+They look like your car speedometer until you turn on own settings for aircraft or boats in the **Other** tab. Then each gets a complete set of its own.
+
 ### Move every part
 
-The **Position** tab moves everything on its own: the speed number, MPH / KM/H, the RPM line and its animation, the RPM number, the road and car name, the icons, the fuel gauge and its label, and the shift arrow. MPH / KM/H can also stick to any corner of the speed number and move along with it.
+The **Position** tab moves everything on its own: the speed number, MPH / KM/H, the RPM line and its animation, the RPM number, the road and car name, the icons, the fuel gauge and its label, the shift arrow, the gear number, the H-pattern and the climb arrow. MPH / KM/H can also stick to any corner of the speed number and move along with it.
 
 ### Readable in any light
 
@@ -114,7 +140,7 @@ Turn on a **background** for bright streets, beaches and clouds: a soft shadow t
 
 ### And the rest
 
-- Speed in MPH or KM/H, matching real cars, the game's own top speeds, or the raw value
+- Speed in MPH, KM/H or knots. In cars, matching real cars, the game's own top speeds, or the raw value
 - Street, county or car name under the bar
 - Start-up animation when the engine starts
 - Size, opacity and position of the whole speedometer
@@ -122,7 +148,7 @@ Turn on a **background** for bright streets, beaches and clouds: a soft shadow t
 
 ## What you need
 
-- GTA VI with VISE installed. Made and tested with VISE 0.9.8 and game version 1.0.2.1.
+- GTA VI with VISE installed. Made for VISE 0.9.8 and game version 1.0.2.1.
 - On other game versions some parts may not work, such as street names and moving aside for on-screen messages.
 
 ## Install
@@ -149,7 +175,7 @@ Both files are needed. Your settings are saved in `plugins\Gaugeworks.ini`, whic
 Press **F6** in the game to open the menu, or click both sticks on a controller. You can change both shortcuts under General > Keys and controller.
 
 - **Arrow keys**: choose and change
-- **Q / E**: switch tabs
+- **Q / E**: switch tabs. Past the last tab they go on to Aircraft and Boats, if those have their own settings
 - **Del**: put one setting back to its default
 - **P**: hide or show the speedometer while the menu is open
 - **Esc**: close
@@ -175,6 +201,7 @@ Close the game and delete:
 
 - Check that both files are in the folders shown above.
 - Press F6. If the menu opens, make sure Speedometer is on in the General tab.
+- If it shows in the menu but goes away when you close it, sit in your car, open the menu and read the small text under LIVE or SAMPLE at the top right. It says why, for example "Was hidden by a pop-up". You can turn that one off under General > Auto-hide > Hide for pop-ups.
 - If the menu does not open, look for `Gaugeworks` in `vise.log`, next to `vise_core.dll`.
 
 ## License

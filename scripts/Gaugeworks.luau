@@ -98,6 +98,33 @@ local function isElectric(car, model)
     return electric.value
 end
 
+-- Planes and helicopters (1) and boats (2), looked up once for each model.
+local craft = { model = nil, kind = 0, plane = 0, sent = -1, age = 0 }
+local function craftOf(car, model)
+    if model == craft.model then return end
+    local raw = read("ENTITY::GET_ENTITY_MODEL", "h->u64", car)
+    local class = read("VEHICLE::GET_VEHICLE_CLASS", "h->i32", car)
+    local function is(name) return read(name, "u64->b", raw) == true end
+    craft.model = model
+    craft.plane = if class == 16 or is("VEHICLE::IS_THIS_MODEL_A_PLANE") then 1 else 0
+    craft.kind = if craft.plane == 1 or class == 15 or is("VEHICLE::IS_THIS_MODEL_A_HELI") then 1
+        elseif class == 14 or is("VEHICLE::IS_THIS_MODEL_A_BOAT") or is("VEHICLE::_IS_THIS_MODEL_A_JETSKI") then 2
+        else 0
+end
+local function sendCraft(car, dt)
+    craft.age += dt
+    if craft.kind == craft.sent and craft.age < (if craft.kind == 1 then 0.05 else 0.25) then return end
+    craft.sent, craft.age = craft.kind, 0
+    if craft.kind ~= 1 then emit("speedometer.v1.craft", tostring(craft.kind)) return end
+    -- Only aircraft are asked how high they are.
+    local ok, _, _, z = pcall(vise.native.call, "ENTITY::GET_ENTITY_COORDS", "h,b->v3", car, true)
+    local ground = read("ENTITY::GET_ENTITY_HEIGHT_ABOVE_GROUND", "h,b->f32", car, false)
+    -- The bone -1 is the whole vehicle.
+    local moving, _, _, up = pcall(vise.native.call, "ENTITY::GET_ENTITY_VELOCITY", "h,i32->v3", car, -1)
+    emit("speedometer.v1.craft", string.format("1 %.1f %.1f %.2f %d", if ok and type(z) == "number" then z else 1e9,
+        if type(ground) == "number" then ground else 1e9, if moving and type(up) == "number" then up else 1e9, craft.plane))
+end
+
 local function listenIdle(car, speed, dt)
     local model = electric.model
     if not model or ELECTRIC[model] or electric.sure[model] then return end
@@ -595,6 +622,19 @@ local function underTick(dt)
     if not under.off then emit("speedometer.v1.under", math.max(seq, 1) .. " " .. table.concat(ready, " ")) end
 end
 
+-- The car being driven, for the plugin to read its gear: its handle as hex digits.
+local ride = { topic = "speedometer.v1.vehicle", age = 0, sent = "" }
+local function sendRide(car, dt)
+    ride.age += dt
+    if car ~= ride.car then
+        ride.car = car
+        ride.hex = if car then (string.gsub(car, ".", function(c) return string.format("%02x", string.byte(c)) end)) else ""
+    end
+    if ride.hex == ride.sent and (ride.hex == "" or ride.age < 0.2) then return end
+    ride.sent, ride.age = ride.hex, 0
+    emit(ride.topic, ride.hex)
+end
+
 vise.on_tick(function(dt)
     underTick(dt)
     if input and input.pad_connected then padTick(dt) end
@@ -614,6 +654,7 @@ vise.on_tick(function(dt)
         if model ~= revs.model then
             if model then watchRevs(model) else forgetCar() end
         end
+        if model then craftOf(car, model) end
         local spec = if model then specs[model] or 0 else 0
         if spec ~= lastSpec or specAge >= 0.5 then
             emit(carTopic, spec)
@@ -624,6 +665,8 @@ vise.on_tick(function(dt)
     local value = if seated then drivingSpeed(car, ped) else -1
     if value >= 0 then sampleInfo(car, dt) else info.age = 1 end
     if value >= 0 then sampleStatus(car, value, dt) else status.slow, status.sent = 1, "" end
+    if value >= 0 then sendCraft(car, dt) else craft.sent = -1 end
+    sendRide(if value >= 0 then car else nil, dt)
     sendRevs(if value >= 0 then sampleRevs(car, value) else -1)
     if value ~= last or age >= 0.25 then
         emit(topic, value)
@@ -633,6 +676,7 @@ end)
 vise.on_unload(function()
     emit(topic, -1)
     emit(carTopic, 0)
+    emit(ride.topic, "")
     emit(rpmTopic, -1)
     emit(padTopic, 0)
     emit(coverTopic, "0")
