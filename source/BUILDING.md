@@ -14,7 +14,7 @@ It compiles the plugin, runs all tests side by side (about two minutes) and make
 - `hud.cpp`: settings, what the game sends, and the speedometer. It includes all the others.
 - `menu.hpp`: the menu (F6)
 - `fonts.hpp`, `curve.hpp`, `pattern.hpp`, `show.hpp`, `icons.hpp`, `gear.hpp`, `climb.hpp`, `backing.hpp`: what is drawn
-- `language.hpp`, `chinese.hpp`: other languages. **To translate the mod, read [LANGUAGES.md](LANGUAGES.md).**
+- `language.hpp`, `chinese.hpp`, `french.hpp`, `spanish.hpp`: other languages. **To translate the mod, read [LANGUAGES.md](LANGUAGES.md).**
 - `Gaugeworks.luau`: the script that reads the game and sends it to the plugin
 - `game.hpp`, `ui.hpp`, `engine.hpp`, `radio.hpp`: read the game itself. They are for game version 1.0.2.1 and compare its code first, so on another version these parts stay off.
 - `test*.hpp`, `test.cpp`: the tests

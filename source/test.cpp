@@ -51,7 +51,8 @@ double gdiWidth(string_view s, double px, int weight) {
                        CreateFontA(-100, 0, 0, 0, 600, 0, 0, 0, 0, 0, 0, 0, 0, "Segoe UI")};
   SelectObject(dc, f[weight ? 1 : 0]);
   SIZE z{};
-  GetTextExtentPoint32A(dc, s.data(), int(s.size()), &z);
+  const wstring w = widen(string(s));
+  GetTextExtentPoint32W(dc, w.data(), int(w.size()), &z);
   return z.cx * px / 100;
 }
 ofstream svg;

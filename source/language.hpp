@@ -277,34 +277,50 @@ struct Han {
 } han;
 const wchar_t *hanFamily() { return han.hasFont() ? han.family : nullptr; }
 
+struct Phrase {
+  const char *en, *said;
+};
 #include "chinese.hpp"
-bool chinese = false; // the menu is in Chinese this frame
-const char *inChinese(string_view s) {
+#include "french.hpp"
+#include "spanish.hpp"
+struct Tongue {
+  const char *name; // in itself, so that anyone finds theirs
+  const Phrase *phrases, *phrasesEnd, *spoken, *spokenEnd;
+};
+enum { English, Chinese };
+// By the setting Language: new ones go to the end, as the number is what players have saved.
+const Tongue tongues[] = {
+    {"English"},
+    {"简体中文", begin(chinesePhrases), end(chinesePhrases), begin(chineseSpoken), end(chineseSpoken)},
+    {"Français", begin(frenchPhrases), end(frenchPhrases), begin(frenchSpoken), end(frenchSpoken)},
+    {"Español", begin(spanishPhrases), end(spanishPhrases), begin(spanishSpoken), end(spanishSpoken)},
+};
+constexpr int tongueCount = int(size(tongues));
+int tongue = English; // of the menu, this frame
+const char *inTongue(int which, string_view s) {
   static const auto all = [] {
-    unordered_map<string_view, const char *> m;
-    for (auto &p : phrases)
-      m[p.en] = p.zh;
+    array<unordered_map<string_view, const char *>, tongueCount> m;
+    for (int i = 0; i < tongueCount; i++)
+      for (auto p = tongues[i].phrases; p != tongues[i].phrasesEnd; p++)
+        m[i][p->en] = p->said;
     return m;
   }();
-  auto found = all.find(s);
-  return found == all.end() ? nullptr : found->second;
+  auto found = all[which].find(s);
+  return found == all[which].end() ? nullptr : found->second;
 }
 const char *L(const char *s) {
-  const char *other = chinese ? inChinese(s) : nullptr;
+  const char *other = inTongue(tongue, s);
   return other ? other : s;
 }
-string L(const string &s) {
-  const char *other = chinese ? inChinese(s) : nullptr;
-  return other ? string(other) : s;
-}
+string L(const string &s) { return L(s.c_str()); }
 // The words on the speedometer itself. They need no canvas, so they can be in Chinese when the
 // menu cannot.
-bool speaksChinese() { return V(Language) && han.hasFont(); }
 string W(const string &s) {
-  if (speaksChinese())
-    for (auto &p : spoken)
-      if (s == p.en)
-        return p.zh;
+  const int which = int(V(Language));
+  if (which != Chinese || han.hasFont())
+    for (auto p = tongues[which].spoken; p != tongues[which].spokenEnd; p++)
+      if (s == p->en)
+        return p->said;
   return s;
 }
 // The wording with something put in at every %s.

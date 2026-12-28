@@ -2,10 +2,7 @@
 // here; testLanguage checks that, and that it fits. The names of the fonts stay as
 // they are.
 #pragma once
-struct Phrase {
-  const char *en, *zh;
-};
-constexpr Phrase phrases[] = {
+constexpr Phrase chinesePhrases[] = {
     // Tabs, vehicles
     {"General", "常规"}, {"Layout", "布局"}, {"Position", "位置"}, {"Text", "文字"}, {"RPM", "转速"},
     {"Gears", "挡位"}, {"Icons", "图标"}, {"Effects", "特效"}, {"Other", "其他"},
@@ -432,7 +429,7 @@ constexpr Phrase phrases[] = {
 // The words of the speedometer itself, and of the update notice. Apart from the menu's, as one
 // English word can need another here (RPM). The gears and the dial's E and F are the same everywhere,
 // and the names of roads and cars come from the game.
-constexpr Phrase spoken[] = {
+constexpr Phrase chineseSpoken[] = {
     {"MPH", "英里/时"}, {"KM/H", "公里/时"}, {"KNOTS", "节"}, {"RPM", "转/分"}, {"FT", "英尺"}, {"M", "米"},
     {"Fuel", "燃油"}, {"Battery", "电量"}, {"PULL UP", "拉起"}, {"STALL", "失速"},
     {"Get updates @ ", "获取更新："},

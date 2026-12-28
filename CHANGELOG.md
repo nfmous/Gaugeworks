@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.3.2
+
+Gaugeworks now speaks French and Spanish too. Maintenant en français. Ahora en español.
+
+### New: French and Spanish
+
+- Choose yours in the last row of the **General** tab, **Language / 语言**. Dernière ligne du premier onglet. Última fila de la primera pestaña.
+- Everything changes: the menu with all its descriptions, the speedometer's own words (such as NŒUDS, TR/MIN and Carburant, or NUDOS, PIES and Combustible) and the message about new versions.
+- They work with all 10 fonts. Digital Dash leaves out the accents and borrows another font for NŒUDS.
+- English stays the default, and Simplified Chinese is still there.
+- The translations have not been checked by native speakers yet. If something reads wrong, please [open an issue](https://github.com/nfmous/Gaugeworks/issues). Une erreur ? Dites-le-nous. ¿Algún error? Avísanos.
+
+### For translators
+
+- A language with Latin letters now needs little more than a list of words. [LANGUAGES.md](https://github.com/nfmous/Gaugeworks/blob/main/source/LANGUAGES.md) explains it, and the tests check every language.
+
+Your own settings and positions are kept.
+
 ## 1.3.1
 
 Gaugeworks now speaks Simplified Chinese, and the source code is public. 现已支持简体中文。

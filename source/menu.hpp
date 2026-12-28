@@ -51,7 +51,7 @@ constexpr Meta meta[] = {
     {"ReloadKey", General, "Keys and controller", "Reload key",
      "Re-reads Gaugeworks.ini after editing it by hand. Delete clears it."},
     // The last row, under a line of its own, so that it is found without reading the menu.
-    {"Language", General, "", "Language", "The language of this menu and of the speedometer.", "", "English|Simplified Chinese"},
+    {"Language", General, "", "Language", "The language of this menu and of the speedometer.", "", "English|Simplified Chinese|French|Spanish"},
 
     {"Scale", Layout, "", "Size", "Size of the whole speedometer.", "%"},
     {"Opacity", Layout, "", "Opacity", "How solid the speedometer looks.", "%"},
@@ -396,8 +396,8 @@ string shown(const Meta &m, double v) {
   case FontPick:
     return schema[i].hi < faceCount ? faces[int(v)].name : v ? faces[int(v) - 1].name : L("Same as all");
   case Choice: {
-    if (string_view(m.name) == "Language" && han.hasFont()) // each in its own language
-      return v ? "简体中文" : "English";
+    if (string_view(m.name) == "Language" && (v != Chinese || han.hasFont())) // each in its own language
+      return tongues[int(v)].name;
     string_view o = m.options;
     for (int n = int(v - schema[i].lo); n > 0; n--)
       o.remove_prefix(o.find('|') + 1);
@@ -1066,7 +1066,7 @@ struct Panel {
     bool on = over(x, y, w, 36);
     rect(x, y, w, 36, on ? ink::hover : ink::base, .85, 18);
     border(x, y, w, 36, hot ? ink::warn : ink::strong, 1, 18);
-    text(x + w / 2, y + 18, s, 15, hot ? ink::warn : ink::primary, 1, 1);
+    text(x + w / 2, y + 18, s, 15 * min(1., (w - 24) / width(s, 15)), hot ? ink::warn : ink::primary, 1, 1);
     return clicked(x, y, w, 36);
   }
   double keycap(double x, double cy, const string &name, const char *text0) {
@@ -1185,8 +1185,10 @@ void fontRows(Panel &p) {
   type.show(p.d, Type::Menu);
 }
 string upper(string s) {
-  for (char &c : s)
-    c = char(toupper((unsigned char)c));
+  wstring w = widen(s);
+  CharUpperW(w.data()); // accents too
+  s.resize(w.size() * 3);
+  s.resize(WideCharToMultiByte(CP_UTF8, 0, w.data(), int(w.size()), s.data(), int(s.size()), nullptr, nullptr));
   return s;
 }
 // A section: its name and, while closed, what is in it.
@@ -1421,8 +1423,8 @@ void drawMenu(const vise_draw_api_v1 *d, double u, double dt, const char *source
   Panel p{d, sx * u, 24 * u, u, min(1., anim.open * 1.6)};
   p.rich = d->size >= offsetof(vise_draw_api_v1, pop_clip_rect) + sizeof(void *) &&
            d->draw_rect_gradient && d->push_clip_rect && d->pop_clip_rect;
-  chinese = V(Language) && han.ready(d, p.rich);
-  if (!V(Language))
+  tongue = V(Language) != Chinese || han.ready(d, p.rich) ? int(V(Language)) : English;
+  if (V(Language) != Chinese)
     han.close(d);
   if (menu)
     p.mouse = mouseSource(d, p.ox, p.oy, u);
@@ -1530,7 +1532,7 @@ void drawMenu(const vise_draw_api_v1 *d, double u, double dt, const char *source
   if (picking < 0 && riding == Aircraft && tab == GearTab)
     blocked = "Aircraft have no gears.";
   // Asked for, but not possible: said in English, as the menu is.
-  if (V(Language) && !chinese && picking < 0)
+  if (V(Language) == Chinese && tongue != Chinese && picking < 0)
     blocked = han.trouble == Han::NoFont ? "Windows has no font with Chinese letters, so the menu is in English."
               : han.trouble == Han::OldHost ? "Chinese needs a newer version of VISE, so the menu is in English."
                                             : "No room for Chinese: other mods use all of VISE's pictures.";

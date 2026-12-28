@@ -1,4 +1,4 @@
-# Gaugeworks 1.3.1
+# Gaugeworks 1.3.2
 
 A customizable speedometer for GTA VI, made for VISE.
 
@@ -30,7 +30,7 @@ Both files are needed. Your settings are saved in `plugins\Gaugeworks.ini`, whic
 
 Press **F6** in the game to open the menu, or click both sticks on a controller. You can change both shortcuts under General > Keys and controller.
 
-The menu and the speedometer are in English. For Simplified Chinese, choose it in the last row of the General tab, Language / 语言. 菜单和速度表支持简体中文：在第一个标签页的最后一行 Language / 语言 中选择。
+The menu and the speedometer are in English. For Simplified Chinese, French or Spanish, choose it in the last row of the General tab, Language / 语言. 菜单和速度表支持简体中文：在第一个标签页的最后一行 Language / 语言 中选择。 Français : dernière ligne du premier onglet, Language. Español: última fila de la primera pestaña, Language.
 
 - **Arrow keys**: choose and change
 - **Q / E**: switch tabs

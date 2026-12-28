@@ -22,7 +22,7 @@ Gaugeworks doesn't hand you a list of speedometers to pick from. It hands you th
 
 ![Reshape everything: hundreds of settings, right in the game](screenshots/3-menu.png)
 
-New in 1.3.1: Simplified Chinese (简体中文), and the [source code](source). New in 1.3: a gear number and H-pattern, knots on boats, and altitude, a climb arrow, PULL UP and STALL in the air. See the [changelog](CHANGELOG.md).
+New in 1.3.2: French and Spanish (français, español). New in 1.3.1: Simplified Chinese (简体中文), and the [source code](source). New in 1.3: a gear number and H-pattern, knots on boats, and altitude, a climb arrow, PULL UP and STALL in the air. See the [changelog](CHANGELOG.md).
 
 ## Limitless by design
 
@@ -138,11 +138,11 @@ The **Position** tab moves everything on its own: the speed number, MPH / KM/H, 
 
 Turn on a **background** for bright streets, beaches and clouds: a soft shadow that hugs every part, or a solid one that grows from a thin border into one rounded box. Choose its size, color and opacity, and which parts get it.
 
-### English and 简体中文
+### English, 简体中文, Français, Español
 
-The menu and the speedometer's own words come in English and Simplified Chinese. Choose in the last row of the **General** tab, **Language / 语言**. 在菜单第一个标签页的最后一行选择语言。
+The menu and the speedometer's own words come in English, Simplified Chinese, French and Spanish. Choose in the last row of the **General** tab, **Language / 语言**. 在菜单第一个标签页的最后一行选择语言。 Choisissez la langue sur la dernière ligne du premier onglet. Elige el idioma en la última fila de la primera pestaña.
 
-![The menu in English and in Simplified Chinese](screenshots/languages.png)
+![The menu in English, Simplified Chinese, French and Spanish](screenshots/languages.png)
 
 *This picture is a mock-up made with the mod's own drawing code.*
 

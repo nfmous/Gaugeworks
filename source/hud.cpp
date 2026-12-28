@@ -52,7 +52,7 @@ G(SpeedCurve,2,0,2,1,"0 raw / 1 game top speeds / 2 real-car top speeds")
 B(Beneath,0)
 B(HidePaused,1)
 B(CheckForUpdates,1)
-G(Language,0,0,1,1,"0 English / 1 Simplified Chinese")
+G(Language,0,0,3,1,"0 English / 1 Simplified Chinese / 2 French / 3 Spanish")
 
 #undef group
 #define group "Layout"
@@ -1173,6 +1173,8 @@ struct Canvas {
   // The word at the fuel gauge: on for the bar and the triangle, which do not say what they
   // are, and off for the icon and the dial, unless chosen otherwise.
   static bool named() { return V(FuelStyle) == FuelBar || V(FuelStyle) == FuelTriangle ? V(FuelLabel) : V(DialLabel); }
+  // Its width, about, by its size.
+  static double wordWide(bool electric) { return .5 * letters(W(electric ? "Battery" : "Fuel")).size(); }
   // Room it needs over (0) or under (1) the gauge, where other things may be.
   static double wordRoom(int side) { return named() && V(FuelLabelAt) == side ? V(FuelLabelSize) + 2 : 0; }
   // Where it starts, on its baseline. p: the middle of the gauge.
@@ -1472,10 +1474,14 @@ struct Canvas {
     if (now.warn) {
       const int was = current;
       use(V(TrendFont));
-      const double size = V(TrendSize) * .9 / max(.3, cap()) * .75, half = width(W(now.word()).c_str(), size) / 2;
+      const string said = W(now.word());
+      double size = V(TrendSize) * .9 / max(.3, cap()) * .75;
+      // Between the street and the altitude there is room for PULL UP and a little more.
+      size *= min(1., 1.15 * width("PULL UP", size) / width(said.c_str(), size));
+      const double half = width(said.c_str(), size) / 2;
       Place p = at;
       p.x = (max(half * z, min(x + at.x * z, d->viewport_width - half * z)) - x) / z;
-      letter(p, W(now.word()).c_str(), size, int(now.way < 0 ? V(TrendPullColor) : V(TrendStallColor)));
+      letter(p, said.c_str(), size, int(now.way < 0 ? V(TrendPullColor) : V(TrendStallColor)));
       current = was;
       return;
     }
@@ -1523,7 +1529,7 @@ struct Canvas {
   // The background's part of that. A shadow is next to nothing in its outer half.
   static double around() { return V(Backing) ? V(BackingReach) * (V(BackingStyle) ? 1 : .4) : 0; }
   // How wide the unit is, about.
-  static double unitWide() { return V(UnitSize) * (speaksChinese() ? .72 * letters(W(unitName())).size() : unitNow() == 2 ? 3.4 : 2.4); }
+  static double unitWide() { return V(UnitSize) * (Han::in(W(unitName())) ? .72 * letters(W(unitName())).size() : unitNow() == 2 ? 3.4 : 2.4); }
   // Where MPH ends, about.
   static double unitEnd() {
     if (!V(UnitAttach))
@@ -1556,7 +1562,7 @@ struct Canvas {
     }
     if (riding == Aircraft && V(Trend)) {
       const Place p = climbAt();
-      const double half = V(TrendSize) * (V(TrendWarn) ? 2.2 : .5), tall = V(TrendSize) * .55;
+      const double half = V(TrendSize) * (V(TrendWarn) ? (V(Language) ? 2.5 : 2.2) : .5), tall = V(TrendSize) * .55;
       r.add(p.x - half, p.y - tall, p.x + half, p.y + tall);
     }
     if (V(Info) && (V(InfoX) || V(InfoY) || foot < 112 || foot > 150))
@@ -1652,7 +1658,7 @@ struct Canvas {
       at.push_back(pen * z);
       pen += width(c.c_str(), unitSize) + V(UnitSpacing);
     }
-    if (own(unit.c_str()) || under || !unitLabel.draw(d, unit, at, pen * z, V(UnitSize) * z, V(UnitSpacing) * z,
+    if (own(unit.c_str()) || under || unitLetters.size() != unit.size() || !unitLabel.draw(d, unit, at, pen * z, V(UnitSize) * z, V(UnitSpacing) * z,
                         x + ux * z, y + (uy - V(UnitSize)) * z,
                         int(V(UnitColor)), alpha, V(Shadow), z))
       for (size_t i = 0; i < unitLetters.size(); i++)
@@ -2029,7 +2035,7 @@ void hud(void *, const vise_draw_api_v1 *d) {
         const double tall = Canvas::iconSize(n).y / 2, wide = Canvas::iconSize(n).x / 2;
         x0 = min(x0, at.x - wide), x1 = max(x1, at.x + wide), y0 = min(y0, at.y - tall), y1 = max(y1, at.y + tall);
         if (n == 1 && Canvas::named()) {
-          const double size = V(FuelLabelSize), about = size * (s.electric ? 3.4 : 2);
+          const double size = V(FuelLabelSize), about = size * Canvas::wordWide(s.electric);
           const auto t = Canvas::wordAt(at, about);
           x0 = min(x0, t.x), x1 = max(x1, t.x + about), y0 = min(y0, t.y - size * .8), y1 = max(y1, t.y + size * .25);
         }
