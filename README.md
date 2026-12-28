@@ -20,13 +20,13 @@ Gaugeworks doesn't hand you a list of speedometers to pick from. It hands you th
 
 *This picture is a mock-up made with the mod's own drawing code.*
 
-![Reshape everything: 235 settings, right in the game](screenshots/3-menu.png)
+![Reshape everything: hundreds of settings, right in the game](screenshots/3-menu.png)
 
-New in 1.3: a gear number and H-pattern, knots on boats, and altitude, a climb arrow, PULL UP and STALL in the air. See the [changelog](CHANGELOG.md).
+New in 1.3.1: Simplified Chinese (简体中文), and the [source code](source). New in 1.3: a gear number and H-pattern, knots on boats, and altitude, a climb arrow, PULL UP and STALL in the air. See the [changelog](CHANGELOG.md).
 
 ## Limitless by design
 
-**10 fonts. 12 RPM bars. 9 animated effects. 4 indicators. 235 settings.**
+**10 fonts. 12 RPM bars. 9 animated effects. 4 indicators. 236 settings.**
 
 Mix the fonts, bars, color themes and fuel gauges and you already have **2,880,000 different looks**, before you touch a single slider or pick a color of your own. After that, there's no counting them.
 
@@ -138,6 +138,14 @@ The **Position** tab moves everything on its own: the speed number, MPH / KM/H, 
 
 Turn on a **background** for bright streets, beaches and clouds: a soft shadow that hugs every part, or a solid one that grows from a thin border into one rounded box. Choose its size, color and opacity, and which parts get it.
 
+### English and 简体中文
+
+The menu and the speedometer's own words come in English and Simplified Chinese. Choose in the last row of the **General** tab, **Language / 语言**. 在菜单第一个标签页的最后一行选择语言。
+
+![The menu in English and in Simplified Chinese](screenshots/languages.png)
+
+*This picture is a mock-up made with the mod's own drawing code.*
+
 ### And the rest
 
 - Speed in MPH, KM/H or knots. In cars, matching real cars, the game's own top speeds, or the raw value
@@ -203,6 +211,10 @@ Close the game and delete:
 - Press F6. If the menu opens, make sure Speedometer is on in the General tab.
 - If it shows in the menu but goes away when you close it, sit in your car, open the menu and read the small text under LIVE or SAMPLE at the top right. It says why, for example "Was hidden by a pop-up". You can turn that one off under General > Auto-hide > Hide for pop-ups.
 - If the menu does not open, look for `Gaugeworks` in `vise.log`, next to `vise_core.dll`.
+
+## Source code
+
+Everything is in [source](source): [how to build it](source/BUILDING.md) and [how to add a language](source/LANGUAGES.md).
 
 ## License
 

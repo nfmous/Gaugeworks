@@ -1,0 +1,10 @@
+dist/
+*.obj
+*.exe
+*.exp
+*.lib
+*.zip
+*.svg
+shots/
+test-*.ini
+test-settings-*/

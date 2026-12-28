@@ -1,0 +1,4 @@
+*.cmd text eol=crlf
+*.png binary
+*.asi binary
+scripts/Gaugeworks.luau -text

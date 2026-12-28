@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.3.1
+
+Gaugeworks now speaks Simplified Chinese, and the source code is public. 现已支持简体中文。
+
+### New: Simplified Chinese
+
+- Choose it in the last row of the **General** tab, **Language / 语言**. 在第一个标签页的最后一行选择。
+- It changes everything: the menu with all its descriptions, the speedometer's own words (such as 公里/时, 转/分 and 燃油) and the message about new versions.
+- It works with all 10 fonts and keeps their glow, outline and slant.
+- English stays the default. **Reset all** leaves the language alone.
+- If the menu cannot be shown in Chinese, it stays in English and says why.
+- The translation has not been checked by a native speaker yet. If something reads wrong, please [open an issue](https://github.com/nfmous/Gaugeworks/issues). 翻译如有错误，欢迎指出。
+
+### New: source code
+
+- All of the code, with its tests, is in the [source](https://github.com/nfmous/Gaugeworks/tree/main/source) folder. [BUILDING.md](https://github.com/nfmous/Gaugeworks/blob/main/source/BUILDING.md) explains how to build it.
+- Want Gaugeworks in your language? [LANGUAGES.md](https://github.com/nfmous/Gaugeworks/blob/main/source/LANGUAGES.md) goes through it step by step.
+
+Your own settings and positions are kept. There are 236 settings now.
+
 ## 1.3
 
 Gears for your car, and a speedometer that knows when you are on the water or in the air.
