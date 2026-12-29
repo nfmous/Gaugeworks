@@ -1,4 +1,4 @@
-# Gaugeworks 1.3.2
+# Gaugeworks 1.3.3
 
 A customizable speedometer for GTA VI, made for VISE.
 

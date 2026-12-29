@@ -22,7 +22,7 @@ Gaugeworks doesn't hand you a list of speedometers to pick from. It hands you th
 
 ![Reshape everything: hundreds of settings, right in the game](screenshots/3-menu.png)
 
-New in 1.3.2: French and Spanish (français, español). New in 1.3.1: Simplified Chinese (简体中文), and the [source code](source). New in 1.3: a gear number and H-pattern, knots on boats, and altitude, a climb arrow, PULL UP and STALL in the air. See the [changelog](CHANGELOG.md).
+New in 1.3.3: a fix for the background preview. New in 1.3.2: French and Spanish (français, español). New in 1.3.1: Simplified Chinese (简体中文), and the [source code](source). New in 1.3: a gear number and H-pattern, knots on boats, and altitude, a climb arrow, PULL UP and STALL in the air. See the [changelog](CHANGELOG.md).
 
 ## Limitless by design
 

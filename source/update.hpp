@@ -3,7 +3,7 @@
 #pragma once
 #include <winhttp.h>
 #pragma comment(lib, "winhttp.lib")
-constexpr char NAME[] = "Gaugeworks", VERSION[] = "1.3.2", REPO[] = "github.com/nfmous/Gaugeworks";
+constexpr char NAME[] = "Gaugeworks", VERSION[] = "1.3.3", REPO[] = "github.com/nfmous/Gaugeworks";
 namespace update {
 // "1.0.1" or "v1.0.1", up to four numbers. Anything else is no version.
 bool parse(string_view s, array<int, 4> &out) {

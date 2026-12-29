@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.3.3
+
+A small fix for the background.
+
+### Fixed
+
+- With **Draw under pop-ups** on, the menu preview showed a background that disappeared when the menu closed. The game cannot draw the background in that mode, so the preview no longer shows it either.
+
+**No shadow or box around your speedometer?** Turn off **Draw under pop-ups** (General > Auto-hide). If aircraft or boats have their own settings, turn the background on there too.
+
+Your own settings and positions are kept.
+
 ## 1.3.2
 
 Gaugeworks now speaks French and Spanish too. Maintenant en français. Ahora en español.

@@ -1526,8 +1526,11 @@ struct Canvas {
     double x0 = 20, y0 = 10, x1 = 320, y1 = 140;
     void add(double a, double b, double c, double e) { x0 = min(x0, a), y0 = min(y0, b), x1 = max(x1, c), y1 = max(y1, e); }
   };
+  // The game cannot draw a background. With Beneath on there is none in the menu either, or it
+  // would be gone when the menu closes.
+  static bool backed() { return V(Backing) && !V(Beneath); }
   // The background's part of that. A shadow is next to nothing in its outer half.
-  static double around() { return V(Backing) ? V(BackingReach) * (V(BackingStyle) ? 1 : .4) : 0; }
+  static double around() { return backed() ? V(BackingReach) * (V(BackingStyle) ? 1 : .4) : 0; }
   // How wide the unit is, about.
   static double unitWide() { return V(UnitSize) * (Han::in(W(unitName())) ? .72 * letters(W(unitName())).size() : unitNow() == 2 ? 3.4 : 2.4); }
   // Where MPH ends, about.
@@ -1578,7 +1581,7 @@ struct Canvas {
     type->full = alpha;
 
     // Behind everything: the background, then the big effects.
-    if (!under && V(Backing))
+    if (!under && backed())
       backing.draw(d, x, y, int(V(BackingColor)), alpha * V(BackingShade), motion.step);
     else if (!under)
       backing.off(d);

@@ -1925,9 +1925,18 @@ int main(int argc, char **argv) {
       assert(backing.sentDabs.size() + backing.sentSticks.size() > 60);
     }
     assert(backing.made > made + faceCount * 2 && backing.thread);
-    V(Backing) = 0;
     Sample s;
     s.id = 5, s.speed = 20;
+    const double around = Canvas::around();
+    assert(backing.id && around > 0);
+    V(Beneath) = 1; // the game cannot draw it, so the menu does not show it
+    Canvas{&e, 100, 100, 1.4, 1}.paint(s, .5);
+    assert(!backing.id && !backing.missing && !Canvas::around());
+    V(Beneath) = 0;
+    for (int i = 0; i < 40 && !backing.id; i++)
+      Canvas{&e, 100, 100, 1.4, 1}.paint(s, .5), Sleep(5);
+    assert(backing.id && Canvas::around() == around);
+    V(Backing) = 0;
     Canvas{&e, 100, 100, 1.4, 1}.paint(s, .5);
     assert(!backing.id && !backing.missing);
     backing.stop();
